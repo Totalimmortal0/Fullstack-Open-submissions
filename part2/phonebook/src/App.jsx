@@ -27,13 +27,16 @@ const App = () => {
     } else {
       const nameObject = {
         name: newName,
-        phone: newPhone,
+        number: newPhone,
         id: persons[persons.length - 1].id + 1
       }
-
-      setPersons(persons.concat(nameObject))
-      setNewName("")
-      setNewPhone("")
+      axios
+        .post('http://localhost:3001/persons', nameObject)
+        .then(response => {
+          setPersons(persons.concat(nameObject))
+          setNewName("")
+          setNewPhone("")
+        })
     }
   }
 
