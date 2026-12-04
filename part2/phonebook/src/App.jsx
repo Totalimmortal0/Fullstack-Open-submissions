@@ -27,13 +27,12 @@ const App = () => {
     } else {
       const nameObject = {
         name: newName,
-        number: newPhone,
-        id: persons[persons.length - 1].id + 1
+        number: newPhone
       }
       personServices
         .create(nameObject)
         .then(response => {
-          setPersons(persons.concat(nameObject))
+          setPersons(persons.concat(response))
           setNewName("")
           setNewPhone("")
         })
@@ -50,6 +49,17 @@ const App = () => {
 
   const handleFilter = (event) => {
     setFilter(event.target.value)
+  }
+
+  const deletePerson = person => {
+    const id = person.id
+    if (window.confirm(`Delete "${person.name}"?`)) {
+      personServices
+      .deletePerson(id)
+      .then(response => {
+        setPersons(persons.filter(p => p.id !== id))
+      })
+    }
   }
 
   // thank God for the MDN docs
@@ -69,7 +79,7 @@ const App = () => {
         />
 
       <h3>Numbers</h3>
-      {personsToShow.map(person => <Person key={person.id} name={person.name} phone={person.number}/>)}
+      {personsToShow.map(person => <Person key={person.id} name={person.name} phone={person.number} delFunc={() => deletePerson(person)}/>)}
 
       {/* <div>debug: {newName}</div> */}
     </div>

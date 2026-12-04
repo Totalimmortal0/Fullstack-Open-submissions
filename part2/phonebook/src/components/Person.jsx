@@ -1,6 +1,9 @@
-const Person = ({ name, phone }) => {
+const Person = ({ name, phone, delFunc }) => {
     return (
-        <p>Name: {name}<br/>Phone: {phone}</p>
+        <>
+            <p>Name: {name}<br/>Phone: {phone}</p>
+            <button onClick={delFunc}>Delete</button>
+        </>
     )
 }
 
