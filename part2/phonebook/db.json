@@ -22,18 +22,13 @@
     },
     {
       "name": "new entry",
-      "number": "134342",
-      "id": "tnBRyy-Zijw"
+      "number": "245245",
+      "id": "R9xglsjUS_g"
     },
     {
       "name": "new new entry",
-      "number": "345968344568356",
-      "id": "rmHuhwc6GqE"
-    },
-    {
-      "name": "abc",
-      "number": "4353245",
-      "id": "TKGBPV-tD04"
+      "number": "647467345",
+      "id": "QUkER-kJ_WE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
