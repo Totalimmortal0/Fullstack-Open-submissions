@@ -21,14 +21,21 @@ const App = () => {
   const addPerson = (event) => {
     event.preventDefault()
 
-    const nameAlreadyInList = persons.find((person) => person.name === newName)
-    if (nameAlreadyInList) {
-      alert(`${newName} is already on the list`)
-    } else {
-      const nameObject = {
+    const nameObject = {
         name: newName,
         number: newPhone
       }
+
+    const personAlreadyInList = persons.find((person) => person.name === newName)
+    if (personAlreadyInList) {
+      if (window.confirm(`${newName} is already added to the phonebook, replace the old number with a new one?`)) {
+        personServices
+          .update(personAlreadyInList.id, nameObject)
+          .then(response => {
+            setPersons(persons.map(p => p.id !== personAlreadyInList.id ? p : response))
+          })
+      }
+    } else {
       personServices
         .create(nameObject)
         .then(response => {
