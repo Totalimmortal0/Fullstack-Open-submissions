@@ -3,12 +3,14 @@ import personServices from './services/persons'
 import Person from './components/Person'
 import NewPersonForm from './components/NewPersonForm'
 import Search from './components/Search'
+import Message from './components/Message'
 
 const App = () => {
   const [persons, setPersons] = useState([])
   const [newName, setNewName] = useState('')
   const [newPhone, setNewPhone] = useState('')
   const [filter, setFilter] = useState('')
+  const [successMessage, setSuccessMessage] = useState(null)
 
   useEffect(() => {
     personServices
@@ -35,6 +37,7 @@ const App = () => {
             setPersons(persons.map(p => p.id !== personAlreadyInList.id ? p : response))
           })
       }
+
     } else {
       personServices
         .create(nameObject)
@@ -43,6 +46,7 @@ const App = () => {
           setNewName("")
           setNewPhone("")
         })
+      displayMessage(nameObject.name, true)
     }
   }
 
@@ -69,6 +73,16 @@ const App = () => {
     }
   }
 
+  const displayMessage = (name, status) => {
+    if (status) {
+      setSuccessMessage(`You've added "${name}"`)
+      setTimeout(() => {
+        setSuccessMessage(null)
+      }, 5000);
+    }
+    // probably will need to add failure message as well, just laying the ground work
+  }
+
   // thank God for the MDN docs
   const personsToShow = filter ? persons.filter((person) => person.name.toLowerCase().includes(filter.toLowerCase())) : persons
 
@@ -84,6 +98,8 @@ const App = () => {
         phoneValue={newPhone}
         phoneHandler={handlePhoneInput}
         />
+
+      <Message message={successMessage} status={"positive"} />
 
       <h3>Numbers</h3>
       {personsToShow.map(person => <Person key={person.id} name={person.name} phone={person.number} delFunc={() => deletePerson(person)}/>)}
