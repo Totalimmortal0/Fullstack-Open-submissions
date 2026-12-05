@@ -13,9 +13,9 @@ const Message = ({ message, status }) => {
             margin: "10px",
         }
         
-    if (status === "positive") {
+    if (status === "success") {
         messageStyle.backgroundColor = "teal"
-    } else if (status === "negative") {
+    } else if (status === "fail") {
         messageStyle.backgroundColor = "#cc3535"
     }
 

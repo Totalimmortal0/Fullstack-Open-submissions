@@ -3,7 +3,15 @@ const baseUrl = "http://localhost:3001/persons"
 
 const getAll = () => {
   const request = axios.get(baseUrl)
-  return request.then(response => response.data)
+  // return request.then(response => response.data)
+
+  //add fake person for testing
+  const nonExisting = {
+    name: "fake person",
+    number: "not a real number",
+    id: "9999"
+  }
+  return request.then(response => response.data.concat(nonExisting))
 }
 
 const create = newObject => {

@@ -11,6 +11,7 @@ const App = () => {
   const [newPhone, setNewPhone] = useState('')
   const [filter, setFilter] = useState('')
   const [successMessage, setSuccessMessage] = useState(null)
+  const [failMessage, setFailMessage] = useState(null)
 
   useEffect(() => {
     personServices
@@ -70,6 +71,11 @@ const App = () => {
       .then(response => {
         setPersons(persons.filter(p => p.id !== id))
       })
+      .catch(error => {
+        displayMessage(person.name, false)
+        setPersons(persons.filter(p => p.id !== id))
+
+      })
     }
   }
 
@@ -79,8 +85,12 @@ const App = () => {
       setTimeout(() => {
         setSuccessMessage(null)
       }, 5000);
+    } else if (!status) {
+      setFailMessage(`Information of "${name}" has already been removed from the server`)
+      setTimeout(() => {
+        setFailMessage(null)
+      }, 5000);
     }
-    // probably will need to add failure message as well, just laying the ground work
   }
 
   // thank God for the MDN docs
@@ -99,7 +109,8 @@ const App = () => {
         phoneHandler={handlePhoneInput}
         />
 
-      <Message message={successMessage} status={"positive"} />
+      <Message message={successMessage} status={"success"} />
+      <Message message={failMessage} status={"fail"} />
 
       <h3>Numbers</h3>
       {personsToShow.map(person => <Person key={person.id} name={person.name} phone={person.number} delFunc={() => deletePerson(person)}/>)}
