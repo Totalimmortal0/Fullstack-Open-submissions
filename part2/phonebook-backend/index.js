@@ -52,19 +52,38 @@ app.get('/api/persons/:id', (req, res) => {
 
 app.post('/api/persons', (req, res) => {
     const body = req.body
+    const nameAlreadyExists = persons.find((p) => p.name === body.name)
 
-    if (!body) {
-        res.status(400).json({
-            error: "missing content"
+    // error handling
+    if (!body.name) {
+        console.log("error: lacks name")
+        return res.status(400).json({
+            error: "missing name"
         })
     }
-
+    if (nameAlreadyExists) {
+        console.log("name already in phonebook. name must be unique")
+        return res.status(409).json({
+            error: "name already in phonebook. name must be unique"
+        })
+    }
+    if (!body.number) {
+        console.log("error: lacks number")
+        return res.status(400).json({
+            error: "missing phone number"
+        })
+    }
+    
+    // adding new entry
     const person = { 
       "id": genID(),
       "name": body.name, 
       "number": body.number
     }
+
     persons = persons.concat(person)
+    console.log(persons)
+
     res.json(person)
 })
 
