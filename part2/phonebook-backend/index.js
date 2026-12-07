@@ -34,6 +34,15 @@ app.get('/api/persons', (req, res) => {
     res.json(persons)
 })
 
+app.get('/info', (req, res) => {
+    const phonebookLenght = persons.length
+    const currDate = new Date()
+    res.send(`
+        <p>Phonebook has info for ${phonebookLenght} people<p>
+        <p>${currDate}<p>
+        `)
+})
+
 const PORT = 3001
 app.listen(PORT, () => {
     console.log(`server running on port ${PORT}`)
