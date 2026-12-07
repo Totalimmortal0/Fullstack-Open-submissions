@@ -26,6 +26,11 @@ let persons = [
     }
 ]
 
+const genID = () => {
+    const maxID = persons.length > 0 ? Math.max(...persons.map((p) => Number(p.id))) : 0
+    return String(maxID + 1)
+}
+
 app.get('/', (req, res) => {
     res.send('<h1>hii</h1>')
 })
@@ -43,6 +48,24 @@ app.get('/api/persons/:id', (req, res) => {
     } else {
         res.status(404).end()
     }
+})
+
+app.post('/api/persons', (req, res) => {
+    const body = req.body
+
+    if (!body) {
+        res.status(400).json({
+            error: "missing content"
+        })
+    }
+
+    const person = { 
+      "id": genID(),
+      "name": body.name, 
+      "number": body.number
+    }
+    persons = persons.concat(person)
+    res.json(person)
 })
 
 app.delete('/api/persons/:id', (req, res) => {
