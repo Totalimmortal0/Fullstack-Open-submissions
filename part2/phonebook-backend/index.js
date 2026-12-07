@@ -1,10 +1,13 @@
 const express = require("express")
 const app = express()
-
 const morgan = require('morgan')
 
+morgan.token('HTTPReq', function (req, res) { 
+    return JSON.stringify(req.body)
+})
+
 app.use(express.json())
-app.use(morgan('tiny'))
+app.use(morgan(':method :url :status :res[content-length] - :response-time ms :HTTPReq'))
 
 let persons = [
     { 
@@ -85,7 +88,6 @@ app.post('/api/persons', (req, res) => {
     }
 
     persons = persons.concat(person)
-    console.log(persons)
 
     res.json(person)
 })
