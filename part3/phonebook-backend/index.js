@@ -40,7 +40,7 @@ const genID = () => {
 }
 
 app.get('/', (req, res) => {
-    res.send('<h1>hii</h1>')
+    res.send('<h1>Hello</h1><p>checkout the API response: <a href="https://part3-deployment-exercises.onrender.com/api/persons">/api/persons/</a></p>')
 })
 
 app.get('/api/persons', (req, res) => {
